@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90-Day Operational Roadmap | Center for Tomorrow</title>
+<link href="index_files/css2.css" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a0f;
+    --deep: #0d1220;
+    --violet: #6b5ce7;
+    --violet-light: #8b7cf8;
+    --lime: #c8f53a;
+    --white: #f0f0ee;
+    --muted: #7a7f8e;
+    --card: #111827;
+    --border: rgba(107, 92, 231, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(107, 92, 231, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(107, 92, 231, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    margin-bottom: 64px;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--violet-light);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--violet-light);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  h1 span {
+    color: var(--lime);
+  }
+
+  .header-body {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .author-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+
+  .author-tag .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+    animation: pulse 2s infinite;
+  }
+
+  /* Phase sections */
+  .phases {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 56px;
+  }
+
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .phase:nth-child(1) { animation-delay: 0.1s; }
+  .phase:nth-child(2) { animation-delay: 0.2s; }
+  .phase:nth-child(3) { animation-delay: 0.3s; }
+
+  .phase-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--card);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .phase-header:hover {
+    background: #161e30;
+  }
+
+  .phase-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--border);
+    min-width: 52px;
+  }
+
+  .phase-meta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .phase-meta .timeframe {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--violet-light);
+    text-transform: uppercase;
+  }
+
+  .phase-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .tag-foundation { background: rgba(107, 92, 231, 0.15); color: var(--violet-light); border: 1px solid rgba(107,92,231,0.3); }
+  .tag-systems { background: rgba(200, 245, 58, 0.08); color: var(--lime); border: 1px solid rgba(200,245,58,0.2); }
+  .tag-scale { background: rgba(240, 240, 238, 0.06); color: var(--muted); border: 1px solid rgba(240,240,238,0.12); }
+
+  .phase-body {
+    background: #0a0f1c;
+    padding: 0 28px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .phase-body.open {
+    max-height: 600px;
+    padding: 28px 28px 32px;
+  }
+
+  .workstreams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .workstream {
+    padding: 16px 18px;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .workstream h4 {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--violet-light);
+    margin-bottom: 10px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .workstream ul {
+    list-style: none;
+  }
+
+  .workstream ul li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .workstream ul li:last-child {
+    border-bottom: none;
+  }
+
+  .workstream ul li::before {
+    content: '—';
+    color: var(--border);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  /* Milestones bar */
+  .milestones {
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.4s ease forwards;
+    opacity: 0;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .milestone-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .milestone {
+    background: var(--card);
+    padding: 20px 20px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .milestone::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+  }
+
+  .milestone:nth-child(1)::after { background: var(--violet); }
+  .milestone:nth-child(2)::after { background: var(--lime); }
+  .milestone:nth-child(3)::after { background: var(--muted); }
+
+  .milestone-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .milestone:nth-child(1) .milestone-day { color: var(--violet-light); }
+  .milestone:nth-child(2) .milestone-day { color: var(--lime); }
+  .milestone:nth-child(3) .milestone-day { color: var(--muted); }
+
+  .milestone p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* What I bring */
+  .value-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px 32px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.5s ease forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .value-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--violet), transparent);
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .value-item h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .value-item p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Footer CTA */
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.7s 0.6s ease forwards;
+    opacity: 0;
+    gap: 20px;
+  }
+
+  .footer-left h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .footer-left p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-contact {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .footer-contact strong {
+    color: var(--white);
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  header { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+
+  /* Toggle arrow */
+  .toggle-arrow {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.3s ease;
+    line-height: 1;
+  }
+
+  .phase-header.open .toggle-arrow {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 600px) {
+    .milestone-track { grid-template-columns: 1fr; }
+    .workstreams { grid-template-columns: 1fr; }
+    footer { flex-direction: column; }
+    .footer-contact { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">For the Center for Tomorrow</div>
+    <h1>90-DAY<br><span>OPS</span><br>ROADMAP</h1>
+    <p class="header-body">
+      A global nonprofit at this scale of ambition — research, retreats,
+ partnerships, community — needs operational infrastructure before it 
+needs anything else. This is what building it looks like in the first 90
+ days.
+    </p>
+  </header>
+
+  <!-- Phase blocks -->
+  <div class="phases">
+
+    <!-- Phase 1 -->
+    <div class="phase">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-number">01</div>
+        <div class="phase-meta">
+          <h2>Foundation</h2>
+          <div class="timeframe">Days 1 – 30 · Build the floor</div>
+        </div>
+        <span class="phase-tag tag-foundation">Critical Path</span>
+        <span class="toggle-arrow">↓</span>
+      </div>
+      <div class="phase-body open">
+        <div class="workstreams">
+          <div class="workstream">
+            <h4>Legal &amp; Compliance</h4>
+            <ul>
+              <li>UK charity registration &amp; filings</li>
+              <li>US fiscal sponsorship or entity setup</li>
+              <li>Governance docs &amp; board structure</li>
+              <li>Contracts &amp; IP framework</li>
+            </ul>
+          </div>
+          <div class="workstream">
+            <h4>Financial Infrastructure</h4>
+            <ul>
+              <li>Banking &amp; signatories</li>
+              <li>Chart of accounts setup</li>
+              <li>Accounting system (Xero/QBO)</li>
+              <li>Expense &amp; reimbursement policy</li>
+            </ul>
+          </div>
+          <div class="workstream">
+            <h4>Team &amp; Tools</h4>
+            <ul>
+              <li>Roles clarity &amp; RACI</li>
+              <li>Core tools stack decision</li>
+              <li>Communication protocols</li>
+              <li>Onboarding framework</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-number">02</div>
+        <div class="phase-meta">
+          <h2>Systems</h2>
+          <div class="timeframe">Days 31 – 60 · Build the engine</div>
+        </div>
+        <span class="phase-tag tag-systems">Core Build</span>
+        <span class="toggle-arrow">↓</span>
+      </div>
+      <div class="phase-body">
+        <div class="workstreams">
+          <div class="workstream">
+            <h4>Program Operations</h4>
+            <ul>
+              <li>Retreat logistics framework</li>
+              <li>Speaker &amp; facilitator pipeline</li>
+              <li>Research publishing workflow</li>
+              <li>Event budget templates</li>
+            </ul>
+          </div>
+          <div class="workstream">
+            <h4>Partnerships &amp; Funding</h4>
+            <ul>
+              <li>CRM setup &amp; donor tracking</li>
+              <li>Grant calendar &amp; pipeline</li>
+              <li>Partner MOU templates</li>
+              <li>Funder reporting cadence</li>
+            </ul>
+          </div>
+          <div class="workstream">
+            <h4>Finance &amp; Reporting</h4>
+            <ul>
+              <li>Monthly close process</li>
+              <li>Budget vs. actuals dashboard</li>
+              <li>Cash flow forecasting</li>
+              <li>Board financial reporting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-number">03</div>
+        <div class="phase-meta">
+          <h2>Scale</h2>
+          <div class="timeframe">Days 61 – 90 · Build for growth</div>
+        </div>
+        <span class="phase-tag tag-scale">Momentum</span>
+        <span class="toggle-arrow">↓</span>
+      </div>
+      <div class="phase-body">
+        <div class="workstreams">
+          <div class="workstream">
+            <h4>Governance</h4>
+            <ul>
+              <li>Board meeting cadence &amp; docs</li>
+              <li>Advisory structure formalized</li>
+              <li>Risk register established</li>
+              <li>Annual planning rhythm</li>
+            </ul>
+          </div>
+          <div class="workstream">
+            <h4>People &amp; Culture</h4>
+            <ul>
+              <li>Hiring pipeline for next phase</li>
+              <li>Contractor management system</li>
+              <li>Performance check-in framework</li>
+              <li>Values &amp; ways of working doc</li>
+            </ul>
+          </div>
+          <div class="workstream">
+            <h4>Impact &amp; Community</h4>
+            <ul>
+              <li>Impact measurement baseline</li>
+              <li>Community/membership systems</li>
+              <li>Newsletter &amp; content ops</li>
+              <li>Strategic review checkpoint</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Milestones -->
+  <div class="milestones">
+    <div class="section-label">Key Milestones</div>
+    <div class="milestone-track">
+      <div class="milestone">
+        <div class="milestone-day">Day 30</div>
+        <p>Legal entity stable, financial systems live, team aligned on tools and roles.</p>
+      </div>
+      <div class="milestone">
+        <div class="milestone-day">Day 60</div>
+        <p>First retreat operable, funding pipeline active, reporting rhythm established.</p>
+      </div>
+      <div class="milestone">
+        <div class="milestone-day">Day 90</div>
+        <p>Governance formalized, hiring underway, impact baseline set. Ready to scale.</p>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">
+      <h3>Let's Build This.</h3>
+      <p>The window is open. The infrastructure shouldn't be the bottleneck.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  function togglePhase(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    
+    // Close all
+    document.querySelectorAll('.phase-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.phase-header').forEach(h => h.classList.remove('open'));
+    
+    // Open clicked if it was closed
+    if (!isOpen) {
+      body.classList.add('open');
+      header.classList.add('open');
+    }
+  }
+
+  // Open first phase by default
+  document.querySelector('.phase-header').click();
+</script>
+
+
+</body></html>
